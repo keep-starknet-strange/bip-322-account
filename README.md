@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/starkware-bitcoin/bip-322-account/actions/workflows/scarb.yml">
-    <img src="https://github.com/starkware-bitcoin/bip-322-account/actions/workflows/scarb.yml/badge.svg" alt="Build Status"/>
+  <a href="https://github.com/keep-starknet-strange/bip-322-account/actions/workflows/scarb.yml">
+    <img src="https://github.com/keep-starknet-strange/bip-322-account/actions/workflows/scarb.yml/badge.svg" alt="Build Status"/>
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"/>
@@ -198,7 +198,7 @@ openzeppelin_account = "2.0.0"
 
 ```bash
 # Clone the repository
-git clone https://github.com/starkware-bitcoin/bip-322-account.git
+git clone https://github.com/keep-starknet-strange/bip-322-account.git
 cd bip-322-account
 
 # Build the contracts
