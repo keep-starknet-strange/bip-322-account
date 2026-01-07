@@ -29,13 +29,12 @@ pub mod BtcAccountComponent {
         StoragePointerWriteAccess,
     };
     use crate::account_interface;
+    use crate::account_interface::BtcPubKeyHash;
     use crate::utils::{
         array_u8_20_to_felt252, decode_parsed_signature, felt252_to_array_u8_20,
         felt_to_hex_bytearray, is_tx_version_valid, serialize_outside_execution, u256_to_bytes,
     };
 
-    /// Alias for Bitcoin public key hash (20-byte hash160) stored as felt252
-    pub type BtcPubKeyHash = felt252;
 
     #[storage]
     pub struct Storage {
@@ -150,7 +149,7 @@ pub mod BtcAccountComponent {
             self: @ComponentState<TContractState>,
             class_hash: felt252,
             contract_address_salt: felt252,
-            pubkey_hash: BtcPubKeyHash,
+            bitcoin_address: ByteArray,
         ) -> felt252 {
             self.validate_transaction()
         }
@@ -258,9 +257,11 @@ pub mod BtcAccountComponent {
             self: @ComponentState<TContractState>,
             class_hash: felt252,
             contract_address_salt: felt252,
-            pubkey_hash: BtcPubKeyHash,
+            bitcoin_address: ByteArray,
         ) -> felt252 {
-            Deployable::__validate_deploy__(self, class_hash, contract_address_salt, pubkey_hash)
+            Deployable::__validate_deploy__(
+                self, class_hash, contract_address_salt, bitcoin_address,
+            )
         }
 
         // IPublicKey
