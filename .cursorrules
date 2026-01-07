@@ -1,0 +1,4 @@
+# Cairo rules
+When compiling Cairo, use `scarb build`
+When running tests for cairo and starknet, always use: snforge test
+Don't use the `--exact` flag when running a single test for Cairo and starknet, just run snforge test <test_name>

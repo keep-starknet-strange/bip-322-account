@@ -1,0 +1,46 @@
+[package]
+name = "starknet_bip322_account"
+version = "0.1.0"
+license-file = "LICENSE"
+cairo_version = "2.15.0"
+license = "MIT"
+edition = "2024_07"
+
+# See more keys and their definitions at https://docs.swmansion.com/scarb/docs/reference/manifes
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+
+[dependencies]
+openzeppelin_token = "2.0.0"
+openzeppelin_account = "2.0.0"
+openzeppelin_introspection = "2.0.0"
+openzeppelin_upgrades = "2.0.0"
+starknet = "2.15.0"
+alexandria_encoding = "0.9"
+alexandria_btc = "0.9"
+alexandria_bytes = "0.9"
+alexandria_math = "0.9"
+
+[dev-dependencies]
+snforge_std = "0.54.1"
+
+[profile.dev.cairo]
+# unstable-add-statements-code-locations-debug-info = true
+# unstable-add-statements-functions-debug-info = true
+inlining-strategy = "avoid"
+
+[profile.release.cairo]
+inlining-strategy = 20
+
+
+
+[[tool.snforge.fork]]
+name = "SEPOLIA_LATEST"
+url = "https://starknet-sepolia.public.blastapi.io/rpc/v0_8"
+block_id.tag = "latest"
+
+[tool.scarb]
+allow-prebuilt-plugins = ["snforge_std"]

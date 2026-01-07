@@ -1,0 +1,24 @@
+{
+  "name": "bip322-account-examples",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "sign-and-send": "ts-node src/sign-and-send.ts",
+    "outside-execution": "ts-node src/outside-execution-bip322.ts",
+    "paymaster": "ts-node src/paymaster-bip322.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "bip322-js": "^3.0.0",
+    "bitcoinjs-lib": "^7.0.0",
+    "dotenv": "^16.4.7",
+    "ecpair": "^3.0.0",
+    "starknet": "^8.6.0",
+    "tiny-secp256k1": "^2.2.4",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // Set the JavaScript version for the emitted code
+    "module": "CommonJS", // Specify module code generation (e.g., CommonJS, ES6, etc.)
+    "strict": true, // Enable all strict type-checking options
+    "esModuleInterop": true, // Enables compatibility with CommonJS and ES Modules
+    "skipLibCheck": true, // Skip type checking for declaration files
+    "forceConsistentCasingInFileNames": true, // Ensure consistent file casing across the project
+    "outDir": "./dist", // Specify the output directory for compiled files
+    "rootDir": "./src" // Specify the root directory of input files
+  },
+  "include": [
+    "src/**/*"
+  ], // Specify the files or directories to include
+  "exclude": [
+    "node_modules",
+    "dist"
+  ] // Exclude unnecessary directories
+}
