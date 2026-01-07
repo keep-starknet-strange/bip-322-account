@@ -11,9 +11,7 @@ pub mod BtcAccountComponent {
     use alexandria_btc::bip322::bip322_msg_hash_p2wpkh;
     use alexandria_btc::hash::hash160_from_byte_array;
     use alexandria_btc::legacy_signature::verify_ecdsa_signature_auto_recovery;
-    use alexandria_btc::types::{
-        BitcoinAddressType, BitcoinNetwork, BitcoinPublicKey, BitcoinPublicKeyTrait,
-    };
+    use alexandria_btc::types::{BitcoinAddressType, BitcoinNetwork, BitcoinPublicKey};
     use alexandria_bytes::byte_array_ext::{ByteArrayIntoArrayU8, ByteArrayTraitExt};
     use core::hash::{HashStateExTrait, HashStateTrait};
     use core::num::traits::Zero;
@@ -33,7 +31,7 @@ pub mod BtcAccountComponent {
     use crate::account_interface;
     use crate::utils::{
         array_u8_20_to_felt252, decode_parsed_signature, felt252_to_array_u8_20,
-        felt_to_hex_bytearray, is_tx_version_valid, serialize_outside_execution,
+        felt_to_hex_bytearray, is_tx_version_valid, serialize_outside_execution, u256_to_bytes,
     };
 
     /// Alias for Bitcoin public key hash (20-byte hash160) stored as felt252
@@ -489,10 +487,14 @@ pub mod BtcAccountComponent {
             let parsed_signature = core::option::OptionTrait::unwrap(parsed_signature_option);
 
             // Build compressed Bitcoin pubkey from parsed signature (prefix + x-coordinate)
-            let is_even_y = parsed_signature.pubkey_parity == 0x02;
-            let bitcoin_pub_key: BitcoinPublicKey = BitcoinPublicKeyTrait::from_x_coordinate(
-                parsed_signature.pubkey, is_even_y,
-            );
+            // For P2WPKH we need the full 33-byte compressed public key (parity byte +
+            // x-coordinate)
+            let mut pubkey_bytes: ByteArray = "";
+            // Append parity prefix byte (0x02 for even y, 0x03 for odd y)
+            pubkey_bytes.append_byte(parsed_signature.pubkey_parity);
+            // Append x-coordinate (32 bytes, big-endian)
+            pubkey_bytes.append(@u256_to_bytes(parsed_signature.pubkey));
+            let bitcoin_pub_key: BitcoinPublicKey = BitcoinPublicKey { bytes: pubkey_bytes };
 
             // Compute hash160 of the pubkey from the parsed signature and compare with expected
             let computed_pubkey_hash_array = hash160_from_byte_array(
