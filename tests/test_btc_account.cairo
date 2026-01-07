@@ -197,6 +197,36 @@ fn test_is_valid_signature_valid_signature() {
 }
 
 #[test]
+fn test_is_valid_signature_wrong_pubkey_parity() {
+    // Test that a signature with wrong pubkey parity is rejected
+    // This uses the same valid signature as test_is_valid_signature_valid_signature
+    // but with the parity byte flipped (0x03 -> 0x02)
+
+    let contract_address = setup();
+    let btc_account = BtcAccountABIDispatcher { contract_address };
+
+    let hash: felt252 = 0x04dedbaab481975ff83be272b7ea2df07d3e219466770cbd7ff39d078feccb2f;
+
+    // Same signature as valid test, but with wrong parity (0x02 instead of 0x03)
+    // The original valid signature has pubkey_parity: 0x03 (odd y-coordinate)
+    // Here we use 0x02 (even y-coordinate) which will produce a different pubkey hash
+    let parsed_signature = ParsedBip322Signature {
+        r: 0x532a1d9623cb78cba66fd39dac338053528c6b3af0206b4a406f2a29d771bfac_u256,
+        s: 0x705ddddca96decb622f8914e6cf297c50eee8114560f648fc3bd4dd82d78b906_u256,
+        pubkey: 0x37e19c7c25e6c67ae3130d175ef79f9fbc45d09349553a1b9b8bb499764b23cb_u256,
+        pubkey_parity: 0x02_u8 // Wrong parity - should be 0x03
+    };
+
+    // Encode the signature to Span<felt252> for the test
+    let signature_array = encode_parsed_signature(parsed_signature);
+
+    // Verify the signature is rejected because the wrong parity produces a different
+    // compressed pubkey, which hashes to a different pubkey_hash than expected
+    let result = btc_account.is_valid_signature(hash, signature_array);
+    assert!(result == 0, "Signature with wrong pubkey parity should be rejected");
+}
+
+#[test]
 fn test_is_valid_signature_from_sign_and_send() {
     // Test with signature from sign-and-send.ts script output
     // Transaction Hash: 0x546a734693d70eba91ec381b5f51d5d637f87b65409085122616b1ec5f3dd76
