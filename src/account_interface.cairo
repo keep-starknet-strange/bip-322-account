@@ -9,6 +9,8 @@ pub type P256PublicKey = starknet::secp256r1::Secp256r1Point;
 
 pub const ISRC6_ID: felt252 = 0x2ceccef7f994940b3962a6c67e0ba4fcd37df7d131417c604f91e03caecc1cd;
 
+pub type BtcPubKeyHash = felt252;
+
 //
 // Account
 //
@@ -100,7 +102,10 @@ pub trait IBtcDeployable<TState> {
     ///
     /// Returns the short string 'VALID' if valid, otherwise it reverts.
     fn __validate_deploy__(
-        self: @TState, class_hash: felt252, contract_address_salt: felt252, pubkey_hash: felt252,
+        self: @TState,
+        class_hash: felt252,
+        contract_address_salt: felt252,
+        bitcoin_address: ByteArray,
     ) -> felt252;
 }
 
@@ -146,7 +151,10 @@ pub trait BtcAccountABI<TState> {
 
     // IBtcDeployable
     fn __validate_deploy__(
-        self: @TState, class_hash: felt252, contract_address_salt: felt252, pubkey_hash: felt252,
+        self: @TState,
+        class_hash: felt252,
+        contract_address_salt: felt252,
+        bitcoin_address: ByteArray,
     ) -> felt252;
 
     // IBtcPublicKey
